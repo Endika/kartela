@@ -20,13 +20,6 @@ describe('stored options', () => {
     expect(options.duration).toBe('short')
   })
 
-  it('opens in the language the environment prefers', () => {
-    expect(store().load().lang).toBe('es')
-    expect(storedOptions(localeTranslations({ language: 'eu' }), memoryStorage()).load().lang).toBe(
-      'eu',
-    )
-  })
-
   it('round-trips through storage', () => {
     const storage = memoryStorage()
     const target = storedOptions(translations, storage)

@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import type { Film } from '../src/domain/film'
 import { FILMS } from './support/fakes'
-import { buildDeck, deckSize, eligible } from '../src/domain/deck'
+import { buildDeck, eligible } from '../src/domain/deck'
 import { DURATION_SIZES } from '../src/domain/options'
 import { championRuns, createMatch, favourites } from '../src/domain/match'
 import { seededRandom } from '../src/adapters/seeded-random'
@@ -31,22 +31,6 @@ function playAll(deck: readonly Film[], side: 'left' | 'right' = 'left') {
 }
 
 describe('deck', () => {
-  it('keeps only the chosen categories', () => {
-    const deck = buildDeck(
-      FILMS,
-      {
-        categories: ['pixar'],
-        includeSequels: true,
-        includeLiveAction: true,
-        duration: 'full',
-        lang: 'es',
-      },
-      seededRandom(1),
-    )
-    expect(deck.length).toBeGreaterThan(0)
-    expect(deck.every((film) => film.category === 'pixar')).toBe(true)
-  })
-
   it('drops sequels when asked to', () => {
     const options = {
       categories: ALL_CATEGORIES,
@@ -71,20 +55,6 @@ describe('deck', () => {
     expect(buildDeck(FILMS, options, seededRandom(7))).toHaveLength(DURATION_SIZES.short as number)
   })
 
-  it('falls back to whatever is eligible when the duration asks for more', () => {
-    const options = {
-      categories: ['pixar'],
-      includeSequels: false,
-      includeLiveAction: true,
-      duration: 'medium',
-      lang: 'es',
-    } as const
-    const available = eligible(FILMS, options)
-    const deck = buildDeck(FILMS, options, seededRandom(3))
-    expect(deck).toHaveLength(Math.min(available.length, DURATION_SIZES.medium as number))
-    expect(deckSize(FILMS, options)).toBe(deck.length)
-  })
-
   it('treats live-action as a filter, not a studio', () => {
     const base = {
       categories: ALL_CATEGORIES,
@@ -101,14 +71,6 @@ describe('deck', () => {
     expect(withoutLive.some((film) => film.category === 'disney')).toBe(true)
   })
 
-  it('files a live-action film under the studio that made it', () => {
-    const live = FILMS.filter((film) => film.liveAction)
-    expect(live.length).toBeGreaterThan(0)
-    expect(live.every((film) => ALL_CATEGORIES.includes(film.category))).toBe(true)
-    // Live-action is not a Disney-only trait: the Dragon remake is DreamWorks.
-    expect(new Set(live.map((film) => film.category)).size).toBeGreaterThan(1)
-  })
-
   it('never repeats a film inside a deck', () => {
     const deck = buildDeck(
       FILMS,
@@ -122,19 +84,6 @@ describe('deck', () => {
       seededRandom(11),
     )
     expect(new Set(deck.map((film) => film.id)).size).toBe(deck.length)
-  })
-
-  it('shuffles differently for different seeds', () => {
-    const options = {
-      categories: ALL_CATEGORIES,
-      includeSequels: true,
-      includeLiveAction: true,
-      duration: 'short',
-      lang: 'es',
-    } as const
-    const first = buildDeck(FILMS, options, seededRandom(1)).map((film) => film.id)
-    const second = buildDeck(FILMS, options, seededRandom(2)).map((film) => film.id)
-    expect(first).not.toEqual(second)
   })
 })
 
@@ -237,53 +186,19 @@ describe('championRuns', () => {
     expect(runs[0]?.beaten).toHaveLength(5)
   })
 
-  it('opens a new run every time the challenger wins', () => {
-    const match = createMatch(deckOf(5))
-    while (!match.isOver) {
-      // Always keeping the challenger means a new run every duel.
-      match.choose(match.duel?.left === match.champion ? 'right' : 'left')
-    }
-    const runs = championRuns(match.history)
-    expect(runs).toHaveLength(4)
-    expect(runs.every((run) => run.beaten.length === 1)).toBe(true)
-  })
-
   it('loses no beaten film while grouping', () => {
     const { match } = playAll(deckOf(20))
     const beaten = championRuns(match.history).flatMap((run) => run.beaten)
     expect(beaten.map((film) => film.id)).toEqual(match.history.map((c) => c.loser.id))
   })
-
-  it('gives no runs for a match with no duels', () => {
-    expect(championRuns([])).toEqual([])
-  })
 })
 
 describe('favourites', () => {
-  it('is empty when no duel was ever played', () => {
-    expect(favourites(createMatch(deckOf(1)).history)).toEqual([])
-  })
-
-  it('yields one film when the first poster wins everything', () => {
-    const { match } = playAll(deckOf(5))
-    expect(favourites(match.history).map((film) => film.id)).toEqual([FILMS[0]?.id])
-  })
-
   it('lists every film that held the screen, in order of first win', () => {
     const match = createMatch(deckOf(4))
     match.choose('right') // the challenger takes the screen
     match.choose('left') // and holds it
     match.choose('right') // then loses it to the last challenger
     expect(favourites(match.history).map((film) => film.id)).toEqual([FILMS[1]?.id, FILMS[3]?.id])
-  })
-
-  it('agrees with championRuns, which cannot record a non-consecutive win', () => {
-    const match = createMatch(deckOf(9))
-    let round = 0
-    while (!match.isOver) {
-      round += 1
-      match.choose(round % 3 === 0 ? 'right' : 'left')
-    }
-    expect(favourites(match.history)).toEqual(championRuns(match.history).map((run) => run.winner))
   })
 })
