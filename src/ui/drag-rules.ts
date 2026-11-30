@@ -28,5 +28,6 @@ export function releaseSide(
   const far = distance >= width * limits.threshold
   const fast = distance / Math.max(elapsedMs, 1) >= limits.velocity && distance > MIN_FLICK_PX
   if (!far && !fast) return null
+  // Stryker disable next-line EqualityOperator: a drag of 0 px is neither far nor fast, so it never gets here
   return dx > 0 ? 'right' : 'left'
 }
