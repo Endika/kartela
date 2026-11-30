@@ -1,4 +1,5 @@
 import type { Side } from '../domain/match'
+import { DEFAULT_LIMITS, dragRatio, releaseSide, type DragLimits } from './drag-rules'
 
 export interface DragHandlers {
   /** Called on every pointer move: ratio is -1 (fully left) … 1 (fully right). */
@@ -6,15 +7,6 @@ export interface DragHandlers {
   onCommit: (side: Side) => void
   onCancel: () => void
 }
-
-export interface DragLimits {
-  /** Fraction of the surface width the finger has to travel to commit. */
-  threshold: number
-  /** A flick this fast commits even if it never reached the threshold (px per ms). */
-  velocity: number
-}
-
-export const DEFAULT_LIMITS: DragLimits = { threshold: 0.25, velocity: 0.6 }
 
 export interface DragOptions {
   limits?: DragLimits
@@ -28,9 +20,6 @@ interface PointerLike {
   pointerId?: number
   preventDefault?: () => void
 }
-
-const clamp = (value: number, min: number, max: number): number =>
-  Math.min(max, Math.max(min, value))
 
 /**
  * Horizontal drag over the duel area. Only the ratio is published while dragging so the
@@ -66,7 +55,7 @@ export function attachDrag(
     }
     const pointer = event as unknown as PointerLike
     pointer.preventDefault?.()
-    handlers.onProgress(clamp((pointer.clientX - startX) / (width() * limits.threshold), -1, 1))
+    handlers.onProgress(dragRatio(pointer.clientX - startX, width(), limits))
   }
 
   function up(event: Event): void {
@@ -75,16 +64,15 @@ export function attachDrag(
     }
     const pointer = event as unknown as PointerLike
     const dx = pointer.clientX - startX
-    const elapsed = Math.max(now() - startTime, 1)
+    const elapsed = now() - startTime
     startX = null
     if (pointerId !== undefined) {
       surface.releasePointerCapture?.(pointerId)
       pointerId = undefined
     }
-    const far = Math.abs(dx) >= width() * limits.threshold
-    const fast = Math.abs(dx) / elapsed >= limits.velocity && Math.abs(dx) > 8
-    if (far || fast) {
-      handlers.onCommit(dx > 0 ? 'right' : 'left')
+    const side = releaseSide(dx, elapsed, width(), limits)
+    if (side) {
+      handlers.onCommit(side)
     } else {
       handlers.onCancel()
     }

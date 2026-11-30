@@ -50,6 +50,7 @@ describe('stored options', () => {
     expect(store('not json').load()).toEqual(defaultOptions('es'))
     expect(store('null').load()).toEqual(defaultOptions('es'))
     expect(store('[]').load()).toEqual(defaultOptions('es'))
+    expect(store('{"categories":"pixar"}').load()).toEqual(defaultOptions('es'))
   })
 
   it('drops categories, durations and languages it does not know', () => {

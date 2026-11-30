@@ -1,4 +1,4 @@
-import { describe, expect, it } from 'vitest'
+import { afterEach, describe, expect, it, vi } from 'vitest'
 import { LANGS } from '../src/domain/film'
 import { TRANSLATION_KEYS } from '../src/domain/ports'
 import { LANG_NAMES, LOCALES, localeTranslations } from '../src/adapters/locale-translations'
@@ -6,6 +6,8 @@ import { LANG_NAMES, LOCALES, localeTranslations } from '../src/adapters/locale-
 const translations = localeTranslations({ language: 'en' })
 
 describe('locale translations', () => {
+  afterEach(() => vi.restoreAllMocks())
+
   it('translates every key the port declares, in every language', () => {
     for (const lang of LANGS) {
       const missing = TRANSLATION_KEYS.filter((key) => !LOCALES[lang][key]?.trim())
@@ -51,5 +53,12 @@ describe('locale translations', () => {
     expect(localeTranslations({ language: 'eu' }).preferred()).toBe('eu')
     expect(localeTranslations({ language: 'de-DE' }).preferred()).toBe('en')
     expect(localeTranslations({}).preferred()).toBe('en')
+  })
+
+  it('reads the browser language by default and names it', () => {
+    vi.spyOn(navigator, 'language', 'get').mockReturnValue('eu-ES')
+    const translations = localeTranslations()
+    expect(translations.preferred()).toBe('eu')
+    expect(translations.name('eu')).toBe('Euskara')
   })
 })

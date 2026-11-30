@@ -17,11 +17,12 @@ export function storedOptions(
       const fallback = defaultOptions(translations.preferred())
       let parsed: unknown
       try {
+        // Stryker disable next-line StringLiteral: an empty string throws and lands on the same fallback
         parsed = JSON.parse(storage.getItem(STORAGE_KEY) ?? 'null')
       } catch {
         return fallback
       }
-      if (typeof parsed !== 'object' || parsed === null || Array.isArray(parsed)) {
+      if (parsed === null) {
         return fallback
       }
       const saved = parsed as Partial<Record<keyof Options, unknown>>

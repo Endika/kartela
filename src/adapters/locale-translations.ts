@@ -31,13 +31,11 @@ function translator(lang: Lang): Translator {
   }
 }
 
-export function localeTranslations(
-  navigatorLike: { language?: string } = typeof navigator === 'undefined' ? {} : navigator,
-): Translations {
+export function localeTranslations(navigatorLike: { language?: string } = navigator): Translations {
   return {
     for: translator,
     preferred(): Lang {
-      const code = (navigatorLike.language ?? 'en').slice(0, 2).toLowerCase()
+      const code = navigatorLike.language?.slice(0, 2).toLowerCase()
       return isLang(code) ? code : 'en'
     },
     name: (lang) => LANG_NAMES[lang],
