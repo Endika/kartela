@@ -20,3 +20,6 @@ tools/.cache
 Thumbs.db
 
 *.local
+
+.stryker-tmp/
+reports/
