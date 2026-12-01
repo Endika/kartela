@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.10.4](https://github.com/Endika/kartela/compare/v0.10.3...v0.10.4) (2026-12-01)
+
+
+### Bug Fixes
+
+* **deps:** bump glob override to 14 and cross-spawn to 7.1 ([52fc7b1](https://github.com/Endika/kartela/commit/52fc7b1acd3772aef5719a4ea88f200b612a190a))
+
 ## [0.10.3](https://github.com/Endika/kartela/compare/v0.10.2...v0.10.3) (2026-11-23)
 
 
