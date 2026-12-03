@@ -1,9 +1,8 @@
 import type { Film } from './film'
 
-export const SIDES = ['left', 'right'] as const
-export type Side = (typeof SIDES)[number]
+export type Side = 'left' | 'right'
 
-export interface Duel {
+interface Duel {
   left: Film
   right: Film
 }
