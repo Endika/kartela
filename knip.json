@@ -1,9 +1,5 @@
 {
   "$schema": "https://unpkg.com/knip@6/schema.json",
-  "entry": [
-    "src/style.css"
-  ],
-  "ignore": [
-    "stryker/**"
-  ]
+  "entry": ["src/style.css"],
+  "ignore": ["stryker/**"]
 }
