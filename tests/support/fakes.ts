@@ -1,6 +1,6 @@
 import { bundledCatalogue } from '../../src/adapters/bundled-catalogue'
-import { localeTranslations } from '../../src/adapters/locale-translations'
 import { storedOptions } from '../../src/adapters/local-storage-options'
+import { localeTranslations } from '../../src/adapters/locale-translations'
 import { seededRandom } from '../../src/adapters/seeded-random'
 import type { Deps } from '../../src/ui/deps'
 

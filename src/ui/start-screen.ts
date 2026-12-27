@@ -1,10 +1,10 @@
-import { CATEGORIES, LANGS, isLang, type Category } from '../domain/film'
 import { deckSize } from '../domain/deck'
+import { CATEGORIES, type Category, isLang, LANGS } from '../domain/film'
 import { DURATIONS, type Options } from '../domain/options'
 import type { TranslationKey, Translator } from '../domain/ports'
+import type { Deps } from './deps'
 import { clear, el } from './dom'
 import { STUDIOS } from './studios'
-import type { Deps } from './deps'
 
 const FOCUS = 'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-crown'
 const CHIP_BASE = `rounded-2xl py-3 font-display text-sm font-bold ring-2 transition-colors ${FOCUS}`

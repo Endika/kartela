@@ -1,7 +1,7 @@
 import { afterEach, describe, expect, it, vi } from 'vitest'
+import { LANG_NAMES, LOCALES, localeTranslations } from '../src/adapters/locale-translations'
 import { LANGS } from '../src/domain/film'
 import { TRANSLATION_KEYS } from '../src/domain/ports'
-import { LANG_NAMES, LOCALES, localeTranslations } from '../src/adapters/locale-translations'
 
 const translations = localeTranslations({ language: 'en' })
 

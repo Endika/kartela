@@ -1,4 +1,4 @@
-import { isCategory, isLang, type Category } from '../domain/film'
+import { type Category, isCategory, isLang } from '../domain/film'
 import { defaultOptions, isDuration, type Options } from '../domain/options'
 import type { OptionsStore, Translations } from '../domain/ports'
 

@@ -1,18 +1,18 @@
+import { bundledCatalogue } from './adapters/bundled-catalogue'
+import { storedOptions } from './adapters/local-storage-options'
+import { localeTranslations } from './adapters/locale-translations'
+import { systemRandom } from './adapters/seeded-random'
 import { buildDeck } from './domain/deck'
 import type { Film } from './domain/film'
 import { createMatch, type Match } from './domain/match'
 import type { Options } from './domain/options'
 import { shuffle } from './domain/shuffle'
-import { bundledCatalogue } from './adapters/bundled-catalogue'
-import { localeTranslations } from './adapters/locale-translations'
-import { storedOptions } from './adapters/local-storage-options'
-import { systemRandom } from './adapters/seeded-random'
 import type { Deps } from './ui/deps'
 import { el } from './ui/dom'
 import { renderFooter } from './ui/footer'
-import { renderStartScreen } from './ui/start-screen'
 import { renderMatchScreen } from './ui/match-screen'
 import { renderResultsScreen } from './ui/results-screen'
+import { renderStartScreen } from './ui/start-screen'
 
 /** Composition root: the one place that picks a real implementation for every port. */
 function composeDeps(): Deps {

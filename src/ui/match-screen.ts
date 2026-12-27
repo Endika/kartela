@@ -1,8 +1,8 @@
-import { titleOf, type Film, type Lang } from '../domain/film'
+import { type Film, type Lang, titleOf } from '../domain/film'
 import type { Match, Side } from '../domain/match'
 import type { FilmCatalogue, Translator } from '../domain/ports'
-import { clear, el } from './dom'
 import type { Deps } from './deps'
+import { clear, el } from './dom'
 import { STUDIOS } from './studios'
 import { attachDrag, prefersReducedMotion } from './swipe'
 
