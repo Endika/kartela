@@ -1,5 +1,5 @@
 import { expect, it } from 'vitest'
-import { titleOf, type Film } from '../src/domain/film'
+import { type Film, titleOf } from '../src/domain/film'
 import { FILMS } from './support/fakes'
 
 it('titles a film in the chosen language, or in English when that one is missing', () => {

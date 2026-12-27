@@ -1,7 +1,7 @@
-import { titleOf, type Film, type Lang } from '../domain/film'
+import { type Film, type Lang, titleOf } from '../domain/film'
 import { championRuns, favourites, type Match } from '../domain/match'
-import { clear, el } from './dom'
 import type { Deps } from './deps'
+import { clear, el } from './dom'
 
 export function renderResultsScreen(
   root: HTMLElement,

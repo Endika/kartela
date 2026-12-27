@@ -1,5 +1,5 @@
 import type { Side } from '../domain/match'
-import { DEFAULT_LIMITS, dragRatio, releaseSide, type DragLimits } from './drag-rules'
+import { DEFAULT_LIMITS, type DragLimits, dragRatio, releaseSide } from './drag-rules'
 
 export interface DragHandlers {
   /** Called on every pointer move: ratio is -1 (fully left) … 1 (fully right). */

@@ -1,10 +1,10 @@
 import { describe, expect, it } from 'vitest'
-import type { Film } from '../src/domain/film'
-import { FILMS } from './support/fakes'
-import { buildDeck, eligible } from '../src/domain/deck'
-import { DURATION_SIZES } from '../src/domain/options'
-import { championRuns, createMatch, favourites } from '../src/domain/match'
 import { seededRandom } from '../src/adapters/seeded-random'
+import { buildDeck, eligible } from '../src/domain/deck'
+import type { Film } from '../src/domain/film'
+import { championRuns, createMatch, favourites } from '../src/domain/match'
+import { DURATION_SIZES } from '../src/domain/options'
+import { FILMS } from './support/fakes'
 
 const ALL_CATEGORIES = ['disney', 'pixar', 'dreamworks'] as const
 

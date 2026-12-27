@@ -1,6 +1,6 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest'
-import { attachDrag, type DragHandlers } from '../src/ui/swipe'
 import type { Side } from '../src/domain/match'
+import { attachDrag, type DragHandlers } from '../src/ui/swipe'
 
 const WIDTH = 400
 

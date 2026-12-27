@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
-import { localeTranslations } from '../src/adapters/locale-translations'
 import { storedOptions } from '../src/adapters/local-storage-options'
+import { localeTranslations } from '../src/adapters/locale-translations'
 import { defaultOptions } from '../src/domain/options'
 import { memoryStorage } from './support/fakes'
 

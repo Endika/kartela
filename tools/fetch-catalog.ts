@@ -6,7 +6,7 @@
  * Wikipedia. Responses are cached under tools/.cache so a rerun costs no requests and
  * produces a byte-identical result.
  */
-import { mkdir, readFile, readdir, rm, stat, writeFile } from 'node:fs/promises'
+import { mkdir, readdir, readFile, rm, stat, writeFile } from 'node:fs/promises'
 import { join } from 'node:path'
 import sharp from 'sharp'
 import { isTrustedPosterSource } from './poster-source'
