@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.10.5](https://github.com/Endika/kartela/compare/v0.10.4...v0.10.5) (2026-12-31)
+
+
+### Bug Fixes
+
+* **deps:** bump glob, minimatch, js-yaml and semver to clear their advisories ([e618eaa](https://github.com/Endika/kartela/commit/e618eaabe35b3dfa5aeb50c52fe3dff541a6c6b4))
+
 ## [0.10.4](https://github.com/Endika/kartela/compare/v0.10.3...v0.10.4) (2026-12-01)
 
 
